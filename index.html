@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estação Meteorológica Pro</title>
+    
+    <!-- Leaflet CSS (Para o Mapa) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="default-bg">
+
+    <div class="container">
+        <h1>Clima & Localização</h1>
+        
+        <div class="search-box">
+            <input type="text" id="city-input" placeholder="Buscar cidade...">
+            <button id="search-btn">Buscar</button>
+            <button id="geo-btn" title="Usar minha localização">📍</button>
+        </div>
+
+        <!-- Histórico de Cidades Pesquisadas -->
+        <div id="history" class="history-container"></div>
+
+        <div id="weather-card" class="card hidden">
+            <h2 id="city-name">---</h2>
+            <img id="weather-icon" src="" alt="Ícone">
+            <span id="temperature">--°C</span>
+            <p id="description">---</p>
+            
+            <div class="details-grid">
+                <div class="detail-item">
+                    <span>Sensação</span>
+                    <strong id="feels-like">--°C</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Umidade</span>
+                    <strong id="humidity">--%</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Vento</span>
+                    <strong id="wind">-- km/h</strong>
+                </div>
+            </div>
+
+            <!-- Container do Mapa -->
+            <div id="map"></div>
+        </div>
+
+        <p id="error-msg" class="error hidden">Cidade não encontrada!</p>
+    </div>
+
+    <!-- Leaflet JS (Para o Mapa) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
